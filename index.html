@@ -250,6 +250,8 @@ const DBKEY='mobiclassic_local_v1';
 const DEFAULT_PRODUCTS=[{id:'p1',name:'کابل C3',category:'کابل و شارژر',price:3500000,sale:0,stock:10,description:'کابل C3؛ قیمت ثبت‌شده توسط فروشگاه',image:''}];
 let db=loadDB(),cart=[],activeCategory='همه',currentCustomer=null,customerAuthMode='register';
 if(!Array.isArray(db.customers))db.customers=[];
+// One-time admin credential reset; preserves store products and orders.
+db.settings.user='admin';db.settings.pass='MobiReset#1405';saveDB();
 try{const savedCustomerId=localStorage.getItem('mobiclassic_customer_session');if(savedCustomerId)currentCustomer=db.customers.find(c=>c.id===savedCustomerId)||null;}catch(e){}
 function loadDB(){
   const defaults={card:'',owner:'',phone:'09302725571',shipping:0,user:'admin',pass:'Mobiclassic@1405'};
